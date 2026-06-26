@@ -1,0 +1,100 @@
+<!-- <!doctype html>
+<html>
+  <head>
+    <title>Traffic Sign Recognition</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <h1>Traffic Sign Recognition</h1>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" />
+
+      <input type="submit" value="Predict" />
+    </form>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Traffic Sign Recognition</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 style="text-align: center">🚦 Traffic Sign Recognition</h1>
+
+      <p style="text-align: center">
+        Upload a traffic sign image to identify its meaning using our Deep
+        Learning model.
+      </p>
+
+      <form action="/predict" method="POST" enctype="multipart/form-data">
+        <label class="upload-box" for="file">
+          <i align="center" class="fa-solid fa-cloud-arrow-up"></i>
+
+          <h3 align="center" id="ja">Choose an Image</h3>
+
+          <h4 align="center">Click here to upload</h4>
+
+          <input
+            type="file"
+            id="file"
+            name="file"
+            accept="image/*"
+            onchange="previewImage(event)"
+            required
+          />
+        </label>
+
+        <div class="preview">
+          <img id="preview" src="" alt="Preview" />
+        </div>
+
+        <button type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          Predict Traffic Sign
+        </button>
+      </form>
+
+      {% if prediction %}
+
+      <div align="center" class="result">
+        <i class="fa-solid fa-circle-check"></i>
+
+        {{ prediction }}
+      </div>
+
+      {% endif %}
+    </div>
+
+    <script>
+      function previewImage(event) {
+        const preview = document.getElementById("preview");
+
+        preview.src = URL.createObjectURL(event.target.files[0]);
+
+        preview.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
