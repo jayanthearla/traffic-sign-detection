@@ -155,7 +155,7 @@ After 5 epochs of training, the model generates:
 
 - **Training vs Validation Accuracy** plot
 - **Training vs Validation Loss** plot
-- **Official Test Accuracy** printed to console
+- **Official Test Accuracy : 96.06%** 
 
 ---
 
